@@ -28,10 +28,10 @@
           "template": "{{ if .SSHSession }}\ueea7  {{ end }}"
         },
         {
-          "type": "nix-shell",
+          "type": "text",
           "style": "plain",
           "foreground": "p:blue",
-          "template": "\uf313  "
+          "template": "{{ if .Env.IN_NIX_SHELL }}\uf313  {{ end }}"
         },
         {
           "type": "python",
