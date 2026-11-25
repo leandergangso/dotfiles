@@ -40,7 +40,6 @@ fi
 export EDITOR
 export SUDO_EDITOR="$EDITOR"
 
-export PATH="$HOME/.nix-profile/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/go/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
