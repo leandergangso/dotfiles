@@ -33,6 +33,7 @@
           fzf
           git
           go-task
+          glow
           jq
           neovim
           opencode
