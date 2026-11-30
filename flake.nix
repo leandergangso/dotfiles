@@ -35,6 +35,7 @@
           go-task
           glow
           jq
+          mdbook
           neovim
           opencode
           oh-my-posh
