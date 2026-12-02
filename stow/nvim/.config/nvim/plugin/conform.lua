@@ -8,7 +8,38 @@ vim.pack.add({
 				vim.cmd.packadd(plugin.spec.name)
 
 				local conform = require("conform")
+
+				-- The Go template parser ships as a Prettier plugin. It lives next to
+				-- Prettier in the Nix profile, so pass it explicitly to the built-in
+				-- prettier formatter instead of maintaining a separate wrapper.
+				local prettier = vim.fn.exepath("prettier")
+				local prettier_plugin = vim.fs.joinpath(
+					vim.fn.fnamemodify(prettier, ":h:h"),
+					"lib/node_modules/prettier-plugin-go-template/lib/index.js"
+				)
+
+				local go_template_pattern = "{{%-?%s*[%a_%.%$%(/]"
+
+				local function has_go_template(bufnr)
+					local lines = vim.api.nvim_buf_get_lines(bufnr, 0, 200, false)
+					return table.concat(lines, "\n"):find(go_template_pattern) ~= nil
+				end
+
 				conform.setup({
+					formatters = {
+						prettier_gotmpl = {
+							command = "prettier",
+							args = {
+								"--plugin",
+								prettier_plugin,
+								"--parser",
+								"go-template",
+								"--stdin-filepath",
+								"$FILENAME",
+							},
+							stdin = true,
+						},
+					},
 					formatters_by_ft = {
 						lua = { "stylua" },
 						go = { "gofmt" },
@@ -23,7 +54,13 @@ vim.pack.add({
 						json = { "prettier" },
 						jsonc = { "prettier" },
 						yaml = { "prettier" },
-						html = { "prettier" },
+						html = function(bufnr)
+							if has_go_template(bufnr) then
+								return { "prettier_gotmpl" }
+							end
+							return { "prettier" }
+						end,
+						gotmpl = { "prettier_gotmpl" },
 						markdown = { "prettier" },
 						css = { "prettier" },
 						scss = { "prettier" },

@@ -28,7 +28,7 @@
           bat
           delta
           brave
-          bwrap
+          bubblewrap
           fd
           figlet
           fzf
@@ -90,6 +90,7 @@
           black
           isort
           prettier
+          prettier-plugin-go-template
           stylua
         ];
       };
