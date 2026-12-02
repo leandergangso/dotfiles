@@ -28,6 +28,7 @@
           bat
           delta
           brave
+          bwrap
           fd
           figlet
           fzf
