@@ -7,6 +7,7 @@ return {
 		"scss",
 		"sass",
 		"html",
+		"markdown",
 		"javascript",
 		"javascriptreact",
 		"typescript",
