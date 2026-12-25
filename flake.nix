@@ -92,7 +92,7 @@
           prettier
           prettier-plugin-go-template
           stylua
-          python313Packages.sqlfmt
+          sql-formatter
         ];
       };
 

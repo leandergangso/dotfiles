@@ -64,7 +64,7 @@ vim.pack.add({
 						markdown = { "prettier" },
 						css = { "prettier" },
 						scss = { "prettier" },
-						sql = { "sqlfmt" },
+						sql = { "sql_formatter" },
 					},
 				})
 
