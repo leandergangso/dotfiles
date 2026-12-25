@@ -92,6 +92,7 @@
           prettier
           prettier-plugin-go-template
           stylua
+          pgformatter
         ];
       };
 
